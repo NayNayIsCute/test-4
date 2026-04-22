@@ -1,0 +1,92 @@
+<form action="https://formspree.io/f/mwvarrlz" method="POST">
+
+  <!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Boyfriend Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+    .card {
+      max-width: 600px;
+      margin: auto;
+      background: #222;
+      padding: 30px;
+      border-radius: 18px;
+    }
+    .group {
+      margin: 25px 0;
+    }
+    button.choice {
+      margin: 8px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .selected {
+      outline: 3px solid white;
+    }
+    .submit-btn {
+      margin-top: 25px;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Boyfriend Evaluation Form</h1>
+    <p>Select all categories for final analysis.</p>
+
+    <form action="https://formspree.io/f/mwvarrlz" method="POST">
+      <div class="group">
+        <h3>Cuteness level</h3>
+        <input type="hidden" name="cuteness" id="cuteness">
+        <button type="button" class="choice" onclick="pick('cuteness','Suspiciously cute', this)">Suspiciously cute</button>
+        <button type="button" class="choice" onclick="pick('cuteness','Too cute for public', this)">Too cute for public</button>
+        <button type="button" class="choice" onclick="pick('cuteness','Illegal levels', this)">Illegal levels</button>
+      </div>
+
+      <div class="group">
+        <h3>Main offense</h3>
+        <input type="hidden" name="offense" id="offense">
+        <button type="button" class="choice" onclick="pick('offense','Stealing my heart', this)">Stealing my heart</button>
+        <button type="button" class="choice" onclick="pick('offense','Being dramatic', this)">Being dramatic</button>
+        <button type="button" class="choice" onclick="pick('offense','Looking too good', this)">Looking too good</button>
+      </div>
+
+      <div class="group">
+        <h3>Sentence</h3>
+        <input type="hidden" name="sentence" id="sentence">
+        <button type="button" class="choice" onclick="pick('sentence','3 kisses', this)">3 kisses</button>
+        <button type="button" class="choice" onclick="pick('sentence','1 cuddle', this)">1 cuddle</button>
+        <button type="button" class="choice" onclick="pick('sentence','Immediate hug', this)">Immediate hug</button>
+      </div>
+
+      <button class="submit-btn" type="submit">Submit for analysis</button>
+    </form>
+  </div>
+
+  <script>
+    function pick(fieldId, value, btn) {
+      document.getElementById(fieldId).value = value;
+
+      const group = btn.parentElement;
+      const buttons = group.querySelectorAll(".choice");
+      buttons.forEach(b => b.classList.remove("selected"));
+
+      btn.classList.add("selected");
+    }
+  </script>
+</body>
+</html>
